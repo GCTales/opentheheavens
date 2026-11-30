@@ -27,5 +27,11 @@
 		<PackageReference Include="MMHOOK.RoR2" Version="*" NoWarn="NU1701" />
 		<PackageReference Include="RoR2BepInExPack" Version="*" />
 	</ItemGroup>
+	
+	<ItemGroup>
+	  <Reference Include="RiskOfOptions">
+	    <HintPath>..\..\..\..\AppData\Roaming\r2modmanPlus-local\RiskOfRain2\profiles\butwhatifididit\BepInEx\plugins\Rune580-Risk_Of_Options\RiskOfOptions\RiskOfOptions.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
 
 </Project>

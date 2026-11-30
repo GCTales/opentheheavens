@@ -6,6 +6,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Xml.Serialization;
+using RiskOfOptions;
+using RiskOfOptions.OptionConfigs;
+using RiskOfOptions.Options;
 
 namespace Open_The_Heavens
 {
@@ -70,6 +73,44 @@ namespace Open_The_Heavens
         {
 
         }
+        private static void BindSetting(ref ConfigFile file, ref ConfigEntry<bool> entry, string category, string title, bool defaultvalue, string description, CheckBoxConfig? args)
+        {
+            
+            if (!(args == null))
+            {
+                entry = file.Bind<bool>(category, title, defaultvalue, description + (args.restartRequired ? reloadText : ""));
+                ModSettingsManager.AddOption(new CheckBoxOption(entry, args));
+            } else
+            {
+                entry = file.Bind<bool>(category, title, defaultvalue, description);
+                ModSettingsManager.AddOption(new CheckBoxOption(entry));
+            }
+        }
+        private static void BindSetting(ref ConfigFile file, ref ConfigEntry<float> entry, string category, string title, float defaultvalue, string description, StepSliderConfig? args)
+        {
+            if (args == null)
+            {
+                Log.Warning("Tried to create Risk of Options StepSliderOption without presetting bounds");
+                entry = file.Bind<float>(category, title, defaultvalue, description);
+                ModSettingsManager.AddOption(new StepSliderOption(entry));
+            } else
+            {
+                entry = file.Bind<float>(category, title, defaultvalue, description + (args.restartRequired ? reloadText : ""));
+                ModSettingsManager.AddOption(new StepSliderOption(entry, args));
+            }
+        }
+        private static void BindSetting(ref ConfigFile file, ref ConfigEntry<string> entry, string category, string title, string defaultvalue, string description, InputFieldConfig? args)
+        {
+            if (args == null) 
+            { 
+                entry = file.Bind<string>(category, title, defaultvalue, description);
+                ModSettingsManager.AddOption(new StringInputFieldOption(entry));
+            } else
+            {
+                entry = file.Bind<string>(category, title,defaultvalue, description + (args.restartRequired ? reloadText : ""));
+                ModSettingsManager.AddOption(new StringInputFieldOption(entry, args));
+            }
+        }
         //[ConCommand(commandName = "oth_reload_config",flags = ConVarFlags.None, helpText = "Reloads all config for Open The Heavens")]
         //internal static void ConfigReload(ConCommandArgs args)
         //{
@@ -77,5 +118,7 @@ namespace Open_The_Heavens
         //    //ItemConfig.Reload();
         //    //EnemyConfig.Reload();
         //}
+        public static void SomeMethod<T> (ConfigEntry<T> arg) { }
+        public static void SomeMethod<T> (ref ConfigEntry<T> arg) { }
     }
 }

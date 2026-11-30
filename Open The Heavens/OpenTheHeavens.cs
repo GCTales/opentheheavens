@@ -45,6 +45,7 @@ namespace Open_The_Heavens
 {
 
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
+    [BepInDependency("com.rune580.riskofoptions")]
     public class OpenTheHeavens : BaseUnityPlugin
     {
         public const string PluginGUID = PluginAuthor + "." + PluginName;
