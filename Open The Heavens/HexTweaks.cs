@@ -26,7 +26,7 @@ namespace Open_The_Heavens
         {
             IL.RoR2.Run.RecalculateDifficultyCoefficentInternal += HexAmbientLevelIncrease;
             On.EntityStates.HallowedCauldron.DrainingItems.TakeItemServer += CleanseHex;
-            On.RoR2.PurchaseInteraction.OnEnable += DisableSaleStarReliquary;
+            //On.RoR2.PurchaseInteraction.OnEnable += DisableSaleStarReliquary;
             if (ConfigManager.EnableForceHexPickupGlobal.Value)
             {
                 if (ConfigManager.EnableForceHexPickupCauldron.Value)
@@ -52,14 +52,14 @@ namespace Open_The_Heavens
             self.maxItemsToTake = 5;
         }
 
-        private static void DisableSaleStarReliquary(On.RoR2.PurchaseInteraction.orig_OnEnable orig, PurchaseInteraction self)
+        /*private static void DisableSaleStarReliquary(On.RoR2.PurchaseInteraction.orig_OnEnable orig, PurchaseInteraction self)
         {
             orig(self);
             if (self.name == "HollowChestFree(Clone)"&& ConfigManager.DisableSaleStarReliquary.Value)
             {
                 self.saleStarCompatible = false;
             }
-        }
+        }*/
 
         internal static void LoadAssets()
         {
