@@ -3,7 +3,9 @@ This is a work in progress mod Risk of Rain 2 aimed at balancing the rougher edg
 When complete, it will feature significant changes to the stage loop and alternate paths (such as Conduit Canyon), reworks to certain core systems (such as Hexes or the N'Tormat), as well as various tweaks to items (such as Sonorous Whispers or Leeching Seed), survivors (such as Drifter or REX) and enemies (such as Lesser Wisps or the Solus family).  
   
 A handful of these changes will be controversial, or you might simply not like them. I am committed to ensuring that **every rework and change** is configurable.
-This mod is not necessarily intended to "fix" Risk of Rain 2, only to provide a new iteration the development is so clearly starved of.  
+This mod is not necessarily intended to "fix" Risk of Rain 2, only to provide a new iteration where the development is so clearly starved of enough.
+You are free to disagree with any change I make.
+I'm not interested in dying on any of these hills.
   
 # Compatibility
 For a handful of reasons, I cannot guarantee compatibility with every mod. However, there are a few that I want to ensure work as intended:
@@ -22,9 +24,9 @@ For a handful of reasons, I cannot guarantee compatibility with every mod. Howev
   
 # Current Features
 ## Hexes and Hallowed Items
-- Hexes can no longer be left on the ground and instantly enter the collector's inventory
-- Hexes increase ambient (enemy) level when cleansed
-- Reduced Hexes granted and drained at a Hallowed Shrine (1 granted, 5 taken)
+- Hexes can no longer be left on the ground and instead instantly enter the collector's inventory
+- Hexes increase ambient (enemy) level when cleansed to ensure they maintain an impact even when lost
+- Reduced Hexes granted and drained at a Hallowed Shrine (1 granted, 5 taken) to make Hallowed items harder to come by and thus leave room for notable buffs.
   
 # Upcoming Features
 - Changes to the Hallowed Shrine drop pool to account for lower Hex count
@@ -32,6 +34,7 @@ For a handful of reasons, I cannot guarantee compatibility with every mod. Howev
 - Minor reworks to various items such as Sale Star Sonorous Whispers, Aegis etc
 - General balance pass to buff most and nerf a few Legendary items and enforce more scarcity
 - General balance pass to buff most Hallowed items
+- General balance pass to the N'Tormat
 - Changes to Halcyon Shrines to make them more valuable but less oppressive
 - Minor changes to enemies such as Scorch Worms, Solus Amalgamators, Alloy Hunter etc
 - Complete removal of alternate paths such as Path of the Colossus and Conduit Canyon, reintegrating those stages into the standard loop
