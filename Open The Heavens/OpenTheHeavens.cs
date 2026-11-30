@@ -16,8 +16,11 @@ using System.Security.Permissions;
 
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 
-//Reminder: Don't call debug/info log methods outside of Debug
+//Reminder: Don't call debug/info log methods outside of Debug. Warn/Error fine elsewhere
 //Reminder: Try not to add methods to OpenTheHeavens. Most everything in this class should exclusively call methods of other classes
+
+//r2profile: 01a22df5-1d0a-c961-6ea5-6ab6d87b3d23
+
 /*
 Next: Figure out the life hand pickuppicker to grant 2/2/1 choices instead of 3/3/3
 Next: Make Life hand give proper rewards: 0 -> 1/2w -> 1/2w + 1/2w ->1/2w + 1/2g -> 1/2w + 1/2g + 1h
@@ -29,9 +32,7 @@ Sometime: should have figured out SB-T music by this point, probs a separate mod
 Sometime???: fix the concommand to see if the event in ConfigManager works
 
 Later: Need to decide if Imperishables should be standalone or to develop it as part of this mod. prob standalone but i need that damn recycler rework here
-
-
-Notetaking: [Redacted: Boss Stage Reworks]
+Now apparently: Decided to make them part of this mod, they're not really big enough to release standalone
 
 Notetaking: Could remove newt altars and lock behind Artifact of Discontinuity
 Notetaking: Newt would be a pain in the ass to balance, esp. when trying to enforce red scarcity.
