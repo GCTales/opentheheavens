@@ -38,8 +38,12 @@ namespace Open_The_Heavens
                     On.RoR2.GrantHexesController.OnInteractionBegin += YoinkDeathInteractor;
                     On.RoR2.GrantHexesController.GetInteractability += ForbidRepeatDeath;
                 }
-                On.RoR2.ChestBehavior.Open += MakeReliquarySpawnOrb;
-                On.RoR2.PurchaseInteraction.OnInteractionBegin += CacheReliquaryInteractor;
+                if (ConfigManager.EnableForceHexPickupReliquary.Value)
+                {
+                    On.RoR2.ChestBehavior.Open += MakeReliquarySpawnOrb;
+                    On.RoR2.PurchaseInteraction.OnInteractionBegin += CacheReliquaryInteractor;
+                }
+                
             }
             On.RoR2.DrainItemsAndDropMultiChoicePotentialController.OnEnable += ReduceHallowedShrineDrain;
             ReadConfig_Gameplay();

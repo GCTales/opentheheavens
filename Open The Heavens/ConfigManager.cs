@@ -14,7 +14,7 @@ namespace Open_The_Heavens
 {
     public static class ConfigManager
     {
-        private const string reloadText = "\nChanging this setting necessitates a game restart";
+        private const string reloadText = "\n\nChanging this setting necessitates a game restart";
         private static ConfigFile GameplayConfig;
         public static ConfigEntry<bool> EnableHexAmbientLevel;
         public static ConfigEntry<float> HexLevelFactor;
@@ -55,15 +55,15 @@ namespace Open_The_Heavens
         private static void WriteGameplayConfig()
         {
             GameplayConfig = new ConfigFile(System.IO.Path.Combine(configPath, "othgameplay.cfg"), true);
-            EnableHexAmbientLevel = GameplayConfig.Bind<bool>("Hexes", "Enable Hex Ambient Level Increase", true, "Whether cleansing Hexes increases ambient (enemy) level." + reloadText);
-            HexLevelFactor = GameplayConfig.Bind<float>("Hexes", "Cleansed Hex Ambient Level Increase", 1.5f, "How many Ambient Levels should be gained per Hex cleansed. (Final level rounds up, so by default the first Hex gives 2 levels, the next gives 1 etc).");
-            EnableForceHexPickupGlobal = GameplayConfig.Bind<bool>("Hexes", "Enable Forcing Hex Pickup (Global)", true, "Whether to enable forcing hexes to be picked up as a mechanic. Overrides options for specific sources." + reloadText);
-            EnableForceHexPickupCauldron = GameplayConfig.Bind<bool>("Hexes", "Enable Forcing Hex Pickup (Shrine)", true, "Whether hexes gained from a Hallowed Shrine should be forced into the interactor's inventory. Also prevents the Hand of Death from closing to allow each player to interact with it.\nOveridden by the global setting." + reloadText);
-            EnableForceHexPickupReliquary = GameplayConfig.Bind<bool>("Hexes", "Enable Forcing Hex Pickup (Reliquary)", true, "Whether hexes gained from a Concept Reliquary should be forced into the interactor's inventory. Overriden by the global setting.");
-            //DisableSaleStarReliquary = GameplayConfig.Bind<bool>("Hexes", "Disallow Sale Star On Concept Reliquary", true, "Prevents Sale Star from triggering on Concept Reliquaries");
-            RestrictReliquaryPerStage = GameplayConfig.Bind<bool>("Hexes", "Restrict Concept Reliquary Spawns", true, "Limits Concept Reliquaries to one spawn per stage." + reloadText);
-            EnableTweakedCauldronPickups = GameplayConfig.Bind<bool>("Hexes", "Enable Hallowed Shrine Reward Changes", true, "Whether to change the reward pool of the Hand of Life to only take 5 Hexes from players' inventories, and adjust the rewards to account for less total hexes availiable.");
-            RemoveErroneousCauldronTiers = GameplayConfig.Bind<bool>("Hexes", "Remove Erroneous Items From Hallowed Shrine", true, "Removes Hallowed items from the Low (White) / Mid (Green) tier drop tables, and the really low chance of a page from the High (Hallow) table" + reloadText);
+            BindSetting(GameplayConfig, ref EnableHexAmbientLevel, "Hexes", "Enable Hex Ambient Level Increase", true, "Whether cleansing Hexes increases ambient (enemy) level.", new CheckBoxConfig() {restartRequired = true });
+            BindSetting(GameplayConfig, ref HexLevelFactor, "Hexes", "Cleansed Hex Ambient Level Increase", 1.5f, "How many Ambient Levels should be gained per Hex cleansed. (Final level rounds up, so by default the first Hex gives 2 levels, the next gives 1 etc).", new StepSliderConfig() { min = 0, max = 5, increment = 0.1f});
+            BindSetting(GameplayConfig, ref EnableForceHexPickupGlobal, "Hexes", "Enable Forcing Hex Pickup (Global)", true, "Whether to enable forcing hexes to be picked up as a mechanic. Overrides options for specific sources.", new CheckBoxConfig() { restartRequired = true});
+            BindSetting(GameplayConfig, ref EnableForceHexPickupCauldron, "Hexes", "Enable Forcing Hex Pickup (Shrine)", true, "Whether hexes gained from a Hallowed Shrine should be forced into the interactor's inventory. Also prevents the Hand of Death from closing to allow each player to interact with it.\nOveridden by the global setting.", new CheckBoxConfig() { restartRequired = true });
+            BindSetting(GameplayConfig, ref EnableForceHexPickupReliquary, "Hexes", "Enable Forcing Hex Pickup (Reliquary)", true, "Whether hexes gained from a Concept Reliquary should be forced into the interactor's inventory. Overriden by the global setting.", new CheckBoxConfig() { restartRequired = true });
+            //BindSetting(GameplayConfig, ref DisableSaleStarReliquary, "Hexes", "Disallow Sale Star On Concept Reliquary", true, "Prevents Sale Star from triggering on Concept Reliquaries");
+            BindSetting(GameplayConfig, ref RestrictReliquaryPerStage, "Hexes", "Restrict Concept Reliquary Spawns", true, "Limits Concept Reliquaries to one spawn per stage.", new CheckBoxConfig() { restartRequired = true });
+            BindSetting(GameplayConfig, ref EnableTweakedCauldronPickups, "Hexes", "Enable Hallowed Shrine Reward Changes", true, "Whether to change the reward pool of the Hand of Life to only take 5 Hexes from players' inventories, and adjust the rewards to account for less total hexes availiable.", new CheckBoxConfig() { restartRequired = true });
+            BindSetting(GameplayConfig, ref RemoveErroneousCauldronTiers, "Hexes", "Remove Erroneous Items From Hallowed Shrine", true, "Removes Hallowed items from the Low (White) / Mid (Green) tier drop tables, and the really low chance of a page from the High (Hallow) table", new CheckBoxConfig() { restartRequired = true });
         }
         private static void WriteItemConfig()
         {
@@ -73,12 +73,12 @@ namespace Open_The_Heavens
         {
 
         }
-        private static void BindSetting(ref ConfigFile file, ref ConfigEntry<bool> entry, string category, string title, bool defaultvalue, string description, CheckBoxConfig? args)
+        private static void BindSetting(ConfigFile file, ref ConfigEntry<bool> entry, string category, string title, bool defaultvalue, string description, CheckBoxConfig? args = null)
         {
             
             if (!(args == null))
             {
-                entry = file.Bind<bool>(category, title, defaultvalue, description + (args.restartRequired ? reloadText : ""));
+                entry = file.Bind(category, title, defaultvalue, description + (args.restartRequired ? reloadText : ""));
                 ModSettingsManager.AddOption(new CheckBoxOption(entry, args));
             } else
             {
@@ -86,7 +86,7 @@ namespace Open_The_Heavens
                 ModSettingsManager.AddOption(new CheckBoxOption(entry));
             }
         }
-        private static void BindSetting(ref ConfigFile file, ref ConfigEntry<float> entry, string category, string title, float defaultvalue, string description, StepSliderConfig? args)
+        private static void BindSetting(ConfigFile file, ref ConfigEntry<float> entry, string category, string title, float defaultvalue, string description, StepSliderConfig? args = null)
         {
             if (args == null)
             {
@@ -99,7 +99,7 @@ namespace Open_The_Heavens
                 ModSettingsManager.AddOption(new StepSliderOption(entry, args));
             }
         }
-        private static void BindSetting(ref ConfigFile file, ref ConfigEntry<string> entry, string category, string title, string defaultvalue, string description, InputFieldConfig? args)
+        private static void BindSetting(ConfigFile file, ref ConfigEntry<string> entry, string category, string title, string defaultvalue, string description, InputFieldConfig? args = null)
         {
             if (args == null) 
             { 
