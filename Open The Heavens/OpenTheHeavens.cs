@@ -22,6 +22,8 @@ using System.Security.Permissions;
 //r2profile: 01a22df5-1d0a-c961-6ea5-6ab6d87b3d23
 
 /*
+Next: Update HexTweaks.LoadAssets
+Next: Test this w/o AND W/ Artifact of Command
 Next: Figure out the life hand pickuppicker to grant 2/2/1 choices instead of 3/3/3
 Next: Make Life hand give proper rewards: 0 -> 1/2w -> 1/2w + 1/2w ->1/2w + 1/2g -> 1/2w + 1/2g + 1h
 Next: ProperSave support
