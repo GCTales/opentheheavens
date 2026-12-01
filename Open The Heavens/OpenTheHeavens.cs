@@ -24,7 +24,6 @@ using System.Security.Permissions;
 /*
 Next: Figure out the life hand pickuppicker to grant 2/2/1 choices instead of 3/3/3
 Next: Make Life hand give proper rewards: 0 -> 1/2w -> 1/2w + 1/2w ->1/2w + 1/2g -> 1/2w + 1/2g + 1h
-Next: Risk Of Options support
 Next: ProperSave support
 Next: Cleanup on OpenTheHeavens.cs
 
