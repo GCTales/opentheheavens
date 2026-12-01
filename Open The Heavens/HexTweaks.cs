@@ -46,7 +46,16 @@ namespace Open_The_Heavens
                 
             }
             On.RoR2.DrainItemsAndDropMultiChoicePotentialController.OnEnable += ReduceHallowedShrineDrain;
+            if (ConfigManager.EnableTweakedCauldronPickups.Value)
+            {
+                IL.EntityStates.HallowedCauldron.DrainingItems.CreatePotentialServer += ChangeHallowedPotential;
+            }
             ReadConfig_Gameplay();
+        }
+
+        private static void ChangeHallowedPotential(ILContext il)
+        {
+            throw new NotImplementedException();
         }
 
         private static void ReduceHallowedShrineDrain(On.RoR2.DrainItemsAndDropMultiChoicePotentialController.orig_OnEnable orig, DrainItemsAndDropMultiChoicePotentialController self)
@@ -82,7 +91,11 @@ namespace Open_The_Heavens
                 BasicPickupDropTable bdt_handLife_green = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_MediumGrade.asset").WaitForCompletion();
                 bdt_handLife_green.cursedWeight = 0;
             }
-            
+            if (ConfigManager.EnableTweakedCauldronPickups.Value)
+            {
+                //need DrainItemsAndDropMultiChoicePotentialController.dropTableTiers here
+                //probably the entire controller in EntityStates.HallowedCauldron.DrainingItems actuallys
+            }
         }
 
         private static void CacheReliquaryInteractor(On.RoR2.PurchaseInteraction.orig_OnInteractionBegin orig, PurchaseInteraction self, Interactor activator)
@@ -211,6 +224,9 @@ namespace Open_The_Heavens
                     nextInstruction = c.Prev;
                     c.Index = startIndex;
                     c.Emit(OpCodes.Br_S, nextInstruction);
+                } else
+                {
+                    Log.Error("Failed IL Hook: " + il.Method.Name + " - Failed to locate stloc0");
                 }
 
             } else
@@ -221,7 +237,7 @@ namespace Open_The_Heavens
 
         internal static void ReadConfig_Gameplay()
         {
-            ambientLevelsPerHex = ConfigManager.HexLevelFactor.Value;
+            ambientLevelsPerHex = ConfigManager.EnableHexAmbientLevel.Value ? ConfigManager.HexLevelFactor.Value : 0;
             Log.Info("Hex Level Factor set to " +  ambientLevelsPerHex);
         }
         private static void CleanseHex(On.EntityStates.HallowedCauldron.DrainingItems.orig_TakeItemServer orig, EntityStates.HallowedCauldron.DrainingItems self)
