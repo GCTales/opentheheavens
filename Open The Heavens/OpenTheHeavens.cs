@@ -66,6 +66,8 @@ namespace Open_The_Heavens
 
         public void Start()
         {
+            Debug.Start();
+            AssetManager.LoadAssets();
             HexTweaks.LoadAssets();
         }
 

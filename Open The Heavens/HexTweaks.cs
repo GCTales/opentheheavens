@@ -22,6 +22,7 @@ namespace Open_The_Heavens
         private static Inventory YoinkedDeathInventory {  get; set; }
         private static HashSet<Interactor> CachedDeathInteractors  = new HashSet<Interactor>();
 
+
         internal static void Init()
         {
             IL.RoR2.Run.RecalculateDifficultyCoefficentInternal += HexAmbientLevelIncrease;
@@ -48,7 +49,7 @@ namespace Open_The_Heavens
             On.RoR2.DrainItemsAndDropMultiChoicePotentialController.OnEnable += ReduceHallowedShrineDrain;
             if (ConfigManager.EnableTweakedCauldronPickups.Value)
             {
-                IL.EntityStates.HallowedCauldron.DrainingItems.CreatePotentialServer += ChangeHallowedPotential;
+                //IL.EntityStates.HallowedCauldron.DrainingItems.CreatePotentialServer += ChangeHallowedPotential;
             }
             ReadConfig_Gameplay();
         }

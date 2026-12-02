@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace Open_The_Heavens
 {
@@ -41,6 +42,19 @@ namespace Open_The_Heavens
                 Log.Info("DiffCoeff now at " + diffCoeffTruncOneDP);
                 Log.LogChat(Log.LogTypes.Debug, "DiffCoeff now at " + diffCoeffTruncOneDP);
                 RunTracker.debugDiffCoeff = diffCoeffTruncOneDP;
+            }
+        }
+
+        internal static void Start()
+        {
+            DrainItemsAndDropMultiChoicePotentialController controller = Addressables.LoadAssetAsync<DrainItemsAndDropMultiChoicePotentialController>("RoR2/DLC4/HallowingShrineBase_Node_StageLeft_Life.prefab").WaitForCompletion();
+            if (controller)
+            {
+                DrainItemsAndDropMultiChoicePotentialController.DropTier[] tiers = controller.dropTableTiers;
+                Log.Info(tiers);
+            } else
+            {
+                Log.Error("Failed to load DrainItemsAndDropMultiChoicePotentialController.DropTier[] dropTableTiers!");
             }
         }
 
