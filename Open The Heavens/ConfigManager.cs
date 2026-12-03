@@ -61,9 +61,9 @@ namespace Open_The_Heavens
             BindSetting(GameplayConfig, ref EnableForceHexPickupCauldron, "Hexes", "Enable Forcing Hex Pickup (Shrine)", true, "Whether hexes gained from a Hallowed Shrine should be forced into the interactor's inventory. Also prevents the Hand of Death from closing to allow each player to interact with it.\nOveridden by the global setting.", new CheckBoxConfig() { restartRequired = true });
             BindSetting(GameplayConfig, ref EnableForceHexPickupReliquary, "Hexes", "Enable Forcing Hex Pickup (Reliquary)", true, "Whether hexes gained from a Concept Reliquary should be forced into the interactor's inventory. Overriden by the global setting.", new CheckBoxConfig() { restartRequired = true });
             //BindSetting(GameplayConfig, ref DisableSaleStarReliquary, "Hexes", "Disallow Sale Star On Concept Reliquary", true, "Prevents Sale Star from triggering on Concept Reliquaries");
-            BindSetting(GameplayConfig, ref RestrictReliquaryPerStage, "Hexes", "Restrict Concept Reliquary Spawns", true, "Limits Concept Reliquaries to one spawn per stage.", new CheckBoxConfig() { restartRequired = true });
+            BindSetting(GameplayConfig, ref RestrictReliquaryPerStage, "Hexes", "Restrict Concept Reliquary Spawns", true, "Limits Concept Reliquaries to one spawn per stage.");
             BindSetting(GameplayConfig, ref EnableTweakedCauldronPickups, "Hexes", "Enable Hallowed Shrine Reward Changes", true, "Whether to change the reward pool of the Hand of Life to only take 5 Hexes from players' inventories, and adjust the rewards to account for less total hexes availiable.", new CheckBoxConfig() { restartRequired = true });
-            BindSetting(GameplayConfig, ref RemoveErroneousCauldronTiers, "Hexes", "Remove Erroneous Items From Hallowed Shrine", true, "Removes Hallowed items from the Low (White) / Mid (Green) tier drop tables, and the really low chance of a page from the High (Hallow) table", new CheckBoxConfig() { restartRequired = true });
+            BindSetting(GameplayConfig, ref RemoveErroneousCauldronTiers, "Hexes", "Remove Erroneous Items From Hallowed Shrine", true, "Removes Hallowed items from the Low (White) / Mid (Green) tier drop tables, and the really low chance of a page from the High (Hallow) table");
         }
         private static void WriteItemConfig()
         {
