@@ -51,7 +51,6 @@ namespace Open_The_Heavens
             {
                 //IL.EntityStates.HallowedCauldron.DrainingItems.CreatePotentialServer += ChangeHallowedPotential;
             }
-            ReadConfig_Gameplay();
         }
 
         private static void ChangeHallowedPotential(ILContext il)
@@ -75,29 +74,6 @@ namespace Open_The_Heavens
             }
         }*/
 
-        internal static void LoadAssets()
-        {
-            if (ConfigManager.RestrictReliquaryPerStage.Value)
-            {
-                InteractableSpawnCard isc_hexReliquary = Addressables.LoadAssetAsync<InteractableSpawnCard>("RoR2/DLC4/HollowChest/iscHollowChest.asset").WaitForCompletion();
-                isc_hexReliquary.maxSpawnsPerStage = 1;
-            }
-            //remove pages from Hallow and hallow from White/Green
-            if (ConfigManager.RemoveErroneousCauldronTiers.Value)
-            {
-                BasicPickupDropTable bdt_handLife_hallow = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_HighGrade.asset").WaitForCompletion();
-                bdt_handLife_hallow.pageWeight = 0;
-                BasicPickupDropTable bdt_handLife_white = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_LowGrade.asset").WaitForCompletion();
-                bdt_handLife_white.cursedWeight = 0;
-                BasicPickupDropTable bdt_handLife_green = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_MediumGrade.asset").WaitForCompletion();
-                bdt_handLife_green.cursedWeight = 0;
-            }
-            if (ConfigManager.EnableTweakedCauldronPickups.Value)
-            {
-                //need DrainItemsAndDropMultiChoicePotentialController.dropTableTiers here
-                //probably the entire controller in EntityStates.HallowedCauldron.DrainingItems actuallys
-            }
-        }
 
         private static void CacheReliquaryInteractor(On.RoR2.PurchaseInteraction.orig_OnInteractionBegin orig, PurchaseInteraction self, Interactor activator)
         {
@@ -123,6 +99,7 @@ namespace Open_The_Heavens
         private static void StageStartReset(Stage obj)
         {
             CachedDeathInteractors.Clear();
+            AssetManager.iscHollowChest.maxSpawnsPerStage = ConfigManager.RestrictReliquaryPerStage.Value ? Run.instance.participatingPlayerCount : 3;
         }
 
         private static Interactability ForbidRepeatDeath(On.RoR2.GrantHexesController.orig_GetInteractability orig, GrantHexesController self, Interactor activator)
@@ -239,7 +216,13 @@ namespace Open_The_Heavens
         internal static void ReadConfig_Gameplay()
         {
             ambientLevelsPerHex = ConfigManager.EnableHexAmbientLevel.Value ? ConfigManager.HexLevelFactor.Value : 0;
+            AssetManager.iscHollowChest.maxSpawnsPerStage = ConfigManager.RestrictReliquaryPerStage.Value ? 1 : 3;
+            AssetManager.bdtHallowedCauldron_LowGrade.cursedWeight = ConfigManager.RemoveErroneousCauldronTiers.Value ? 0 : 0.1f;
+            AssetManager.bdtHallowedCauldron_MediumGrade.cursedWeight = ConfigManager.RemoveErroneousCauldronTiers.Value ? 0 : 0.25f;
+            AssetManager.bdtHallowedCauldron_HighGrade.pageWeight = ConfigManager.RemoveErroneousCauldronTiers.Value ? 0 : 0.025f;
             Log.Info("Hex Level Factor set to " +  ambientLevelsPerHex);
+            Log.Info("RestrictReliquaryPerStage: " + ConfigManager.RestrictReliquaryPerStage.Value);
+            Log.Info("RemoveErroneousCauldronTiers: " + ConfigManager.RemoveErroneousCauldronTiers.Value);
         }
         private static void CleanseHex(On.EntityStates.HallowedCauldron.DrainingItems.orig_TakeItemServer orig, EntityStates.HallowedCauldron.DrainingItems self)
         {

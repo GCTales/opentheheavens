@@ -47,15 +47,15 @@ namespace Open_The_Heavens
 
         internal static void Start()
         {
-            DrainItemsAndDropMultiChoicePotentialController controller = Addressables.LoadAssetAsync<DrainItemsAndDropMultiChoicePotentialController>("RoR2/DLC4/HallowingShrineBase_Node_StageLeft_Life.prefab").WaitForCompletion();
-            if (controller)
-            {
-                DrainItemsAndDropMultiChoicePotentialController.DropTier[] tiers = controller.dropTableTiers;
-                Log.Info(tiers);
-            } else
-            {
-                Log.Error("Failed to load DrainItemsAndDropMultiChoicePotentialController.DropTier[] dropTableTiers!");
-            }
+            //DrainItemsAndDropMultiChoicePotentialController controller = Addressables.LoadAssetAsync<DrainItemsAndDropMultiChoicePotentialController>("RoR2/DLC4/HallowingShrineBase_Node_StageLeft_Life.prefab").WaitForCompletion();
+            //if (controller)
+            //{
+            //    DrainItemsAndDropMultiChoicePotentialController.DropTier[] tiers = controller.dropTableTiers;
+            //    Log.Info(tiers);
+            //} else
+            //{
+            //    Log.Error("Failed to load DrainItemsAndDropMultiChoicePotentialController.DropTier[] dropTableTiers!");
+            //}
         }
 
     }

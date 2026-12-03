@@ -68,7 +68,7 @@ namespace Open_The_Heavens
         {
             Debug.Start();
             AssetManager.LoadAssets();
-            HexTweaks.LoadAssets();
+            HexTweaks.ReadConfig_Gameplay();
         }
 
 
