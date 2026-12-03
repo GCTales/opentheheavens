@@ -118,7 +118,5 @@ namespace Open_The_Heavens
         //    //ItemConfig.Reload();
         //    //EnemyConfig.Reload();
         //}
-        public static void SomeMethod<T> (ConfigEntry<T> arg) { }
-        public static void SomeMethod<T> (ref ConfigEntry<T> arg) { }
     }
 }
