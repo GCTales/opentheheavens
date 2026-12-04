@@ -229,19 +229,19 @@ namespace Open_The_Heavens
             orig(self);
             if (ConfigManager.EnableHexAmbientLevel.Value)
             {
-                RunTracker.teamCleansedHexes++;
+                RunTracker.instance.teamCleansedHexes++;
             }
         }
 
         private static void HexAmbientLevelIncrease(ILContext il)
         {
-            //increase ambient level by Ceil(RunTracker.teamCleansedHexes * HexTweaks.ambientLevelsPerHex
+            //increase ambient level by Ceil(RunTracker.instance.teamCleansedHexes * HexTweaks.ambientLevelsPerHex
             ILCursor c = new ILCursor(il);
             if (c.TryGotoNext(
                 //x => x.MatchCallOrCallvirt(AccessTools.Method(typeof(Mathf),nameof(Mathf.FloorToInt))),
                 x => x.MatchCallOrCallvirt(AccessTools.PropertySetter(typeof(Run),nameof(Run.ambientLevelFloor)))))
             {
-                c.Emit(OpCodes.Call, AccessTools.PropertyGetter(typeof(RunTracker),nameof(RunTracker.teamCleansedHexes)));
+                c.Emit(OpCodes.Call, AccessTools.PropertyGetter(typeof(RunTracker),nameof(RunTracker.instance.teamCleansedHexes)));
                 c.Emit(OpCodes.Call, AccessTools.PropertyGetter(typeof(HexTweaks), nameof(HexTweaks.ambientLevelsPerHex)));
                 c.Emit(OpCodes.Mul);
                 c.Emit(OpCodes.Call, AccessTools.Method(typeof(Mathf), nameof(Mathf.CeilToInt)));

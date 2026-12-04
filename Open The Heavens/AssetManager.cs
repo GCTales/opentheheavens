@@ -20,10 +20,16 @@ namespace Open_The_Heavens
             bdtHallowedCauldron_LowGrade = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_LowGrade.asset").WaitForCompletion();
             bdtHallowedCauldron_MediumGrade = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_MediumGrade.asset").WaitForCompletion();
             bdtHallowedCauldron_HighGrade = Addressables.LoadAssetAsync<BasicPickupDropTable>("RoR2/DLC4/bdtHallowedCauldron_HighGrade.asset").WaitForCompletion();
+            Run.onRunStartGlobal += loadHallowedShrine;
+        }
+
+        private static void loadHallowedShrine(Run obj)
+        {
             diadmcpcHallowedCauldron_Life = Addressables.LoadAssetAsync<DrainItemsAndDropMultiChoicePotentialController>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC4.HallowingShrineBase_Node_StageLeft_Life_prefab).WaitForCompletion();
-            hssnHallowingShrineBase_Node_StageLeft_Life = Addressables.LoadAssetAsync < HallowingShrineSplitNode> (RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC4.HallowingShrineBase_Node_StageLeft_Life_prefab).WaitForCompletion();
-            if(!diadmcpcHallowedCauldron_Life) { Log.Error("Failed to load DrainItemsAndDropMultiChoicePotentialController!"); }
+            if (!diadmcpcHallowedCauldron_Life) { Log.Error("Failed to load DrainItemsAndDropMultiChoicePotentialController!"); }
+            hssnHallowingShrineBase_Node_StageLeft_Life = Addressables.LoadAssetAsync<HallowingShrineSplitNode>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC4.HallowingShrineBase_Node_StageLeft_Life_prefab).WaitForCompletion();
             if (hssnHallowingShrineBase_Node_StageLeft_Life) { Log.Info("Successfully Loaded HallowingShrineSplitNode"); } else { Log.Error("Failed to load HallowingShrineSplitNode!"); }
+
         }
     }
 }
