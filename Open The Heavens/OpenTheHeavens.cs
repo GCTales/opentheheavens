@@ -60,6 +60,9 @@ namespace Open_The_Heavens
             Log.Init(Logger);
             ConfigManager.Init();
             HexTweaks.Init();
+            RunTracker.Init();
+            Debug.Init();
+            if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.KingEnderBrine.ProperSave")) { ProperSaveCompat.Init(); } else { Log.Debug("Could not find ProperSave loaded"); }
         }
 
 

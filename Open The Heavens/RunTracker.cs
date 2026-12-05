@@ -7,13 +7,26 @@ namespace Open_The_Heavens
 {
     public  class RunTracker
     {
+        private static RunTracker _instance;
+        public static RunTracker instance
+        {
+            get {return _instance; } internal set {  _instance = value; }
+        }
+        private static readonly RunTracker nullinstance = new RunTracker(-1);
+        private float _initialised = 1;
+        public float initialised
+        {
+            get { return _initialised; }
+            set { _initialised = value; }
+        }
+
         private float _teamCleansedHexes;
         public float teamCleansedHexes
         {
             get { return _teamCleansedHexes; }
             set { _teamCleansedHexes = value; }
         }
-        public static RunTracker? instance;
+       
         //public static int gildedIdolsTotal;
         //public static bool usedReincarnation;
 
@@ -21,22 +34,23 @@ namespace Open_The_Heavens
 
         internal static void Init()
         {
+            instance = nullinstance;
             Run.onRunStartGlobal += CreateInstance;
             Run.onRunDestroyGlobal += DestroyInstance;
             debugDiffCoeff = 0;
         }
         internal static void DestroyInstance()
         {
-            instance = null;
+            instance = nullinstance;
         }
         internal static void DestroyInstance(Run obj)
         {
-            instance = null;
+            instance = nullinstance;
         }
 
         private static void CreateInstance(Run obj)
         {
-            if(!instance)
+            if(instance == nullinstance)
             {
                 instance = new RunTracker();
             }
@@ -44,16 +58,17 @@ namespace Open_The_Heavens
 
         public RunTracker()
         {
+            _initialised = 1;
             teamCleansedHexes = 0;
             //gildedIdolsTotal = 0;
         }
-        public RunTracker(ProperSaveCompat.SaveData saveData)
+        private RunTracker(float state)
         {
-            teamCleansedHexes = saveData.teamCleansedHexes;
+            initialised = state;
         }
         public static implicit operator bool(RunTracker obj)
         {
-            return obj != null;
+            return obj._initialised == 1;
         }
     }
 }

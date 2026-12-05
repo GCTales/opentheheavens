@@ -24,7 +24,7 @@ namespace Open_The_Heavens
         {
             Log.Info("Called onRunStartGlobal with name \"" + Run.instance.name + "\"");
             Log.Info("Getting Run.instance.selectedDifficulty: \"" + Run.instance.selectedDifficulty + "\"");
-            RunTracker.Init();
+
         }
 
         private static void Run_onRunAmbientLevelUp(Run obj)

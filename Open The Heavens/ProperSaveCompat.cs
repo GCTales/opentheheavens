@@ -1,39 +1,38 @@
-﻿using System;
+﻿using ProperSave;
+using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
-using ProperSave;
 
 namespace Open_The_Heavens
 {
     public class ProperSaveCompat
     {
         private const string SaveGUID = "OpenTheHeavensProperSaveData";
-        public struct SaveData {
-            public float teamCleansedHexes;
-            //public int gildedIdolsTotal;
-            //public bool usedReincarnation;
-        }
 
+        //[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         internal static void Init()
         {
-            if (!BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("")) { return; }
+            Log.Debug("ProperSave Detected; you can ctrl-c-ctrl-v well done");
             ProperSave.SaveFile.OnGatherSaveData += SaveFile_OnGatherSaveData;
             ProperSave.Loading.OnLoadingStarted += Loading_OnLoadingStarted;
         }
 
+        //[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private static void Loading_OnLoadingStarted(SaveFile obj)
         {
-            SaveData loadedSave = ProperSave.Loading.CurrentSave.TryGetModdedData<SaveData>("SaveGUID");
-            if(RunTracker.instance) { RunTracker.DestroyInstance(); }
-            RunTracker.instance = new RunTracker(loadedSave);
+            RunTracker loadedSave = ProperSave.Loading.CurrentSave.TryGetModdedData<RunTracker>(SaveGUID);
+            if (loadedSave == null) { Log.LogChat(Log.LogTypes.Error, "Could not load Open The Heavens data from Proper Save. This may be due to Open The Heavens not being open when the run started"); Log.Error("Open The Heavens ProperSave compatibility failed. No Savedata found under key '" + SaveGUID + "'"); return; }
+            RunTracker.instance = loadedSave;
+            Log.Info("Loaded RunTracker: " + RunTracker.instance);
         }
 
+        //[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private static void SaveFile_OnGatherSaveData(Dictionary<string, object> obj)
         {
-            if(!RunTracker.instance) { Log.Error("Failed to find a RunTracker instance for saving to ProperSave!"); }
-            SaveData newSave = new SaveData();
-            newSave.teamCleansedHexes = RunTracker.instance.teamCleansedHexes;
-            obj.Add(SaveGUID, newSave);
+            if(!(RunTracker.instance.initialised == 1)) { Log.Error("Failed to find a RunTracker instance for saving to ProperSave!"); return; }
+            obj.Add(SaveGUID, RunTracker.instance);
+            Log.Debug("Saved Open The Heavens");
         }
     }
 }

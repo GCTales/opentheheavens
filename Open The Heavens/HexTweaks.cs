@@ -164,7 +164,7 @@ namespace Open_The_Heavens
                         itemIndex = PickupCatalog.GetPickupDef(pickup.pickupIndex).itemIndex,
                         permanentCount = 1,
                         isPickup = true,
-                        travelDuration = 1f
+                        travelDuration = 0.5f
                     });
                 });
                 c.Emit(OpCodes.Pop);
@@ -241,7 +241,8 @@ namespace Open_The_Heavens
                 //x => x.MatchCallOrCallvirt(AccessTools.Method(typeof(Mathf),nameof(Mathf.FloorToInt))),
                 x => x.MatchCallOrCallvirt(AccessTools.PropertySetter(typeof(Run),nameof(Run.ambientLevelFloor)))))
             {
-                c.Emit(OpCodes.Call, AccessTools.PropertyGetter(typeof(RunTracker),nameof(RunTracker.instance.teamCleansedHexes)));
+                c.Emit(OpCodes.Call, AccessTools.PropertyGetter(typeof(RunTracker), nameof(RunTracker.instance)));
+                c.Emit(OpCodes.Callvirt, AccessTools.PropertyGetter(typeof(RunTracker),nameof(RunTracker.teamCleansedHexes)));
                 c.Emit(OpCodes.Call, AccessTools.PropertyGetter(typeof(HexTweaks), nameof(HexTweaks.ambientLevelsPerHex)));
                 c.Emit(OpCodes.Mul);
                 c.Emit(OpCodes.Call, AccessTools.Method(typeof(Mathf), nameof(Mathf.CeilToInt)));
